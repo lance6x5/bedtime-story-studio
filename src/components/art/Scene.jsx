@@ -79,9 +79,12 @@ function Sky({ time, moon, uid }) {
       )}
       {moon && time !== 'day' && (
         <g>
-          <circle cx="330" cy="52" r="34" fill={`url(#${uid}-glow)`} opacity=".7" />
-          <circle cx="330" cy="52" r="18" fill="#fff3c4" />
-          <circle cx="339" cy="45" r="16" fill={top} />
+          <mask id={`${uid}-cres`}>
+            <rect width="400" height="260" fill="#fff" />
+            <circle cx="339" cy="45" r="16" fill="#000" />
+          </mask>
+          <circle cx="330" cy="52" r="34" fill={`url(#${uid}-glow)`} opacity=".5" mask={`url(#${uid}-cres)`} />
+          <circle cx="330" cy="52" r="18" fill="#fff3c4" mask={`url(#${uid}-cres)`} />
         </g>
       )}
     </g>
@@ -303,7 +306,7 @@ export default function Scene({ tags = [], setting, hero, showFriend = false, st
       focusable="false"
       preserveAspectRatio="xMidYMid slice"
     >
-      <Sky time={plan.time} moon={plan.moon} uid={uid} />
+      <Sky time={plan.time} moon={plan.moon && plan.background !== 'space-station'} uid={uid} />
       {plan.weather.includes('stars') && <Stars count={plan.background === 'space-station' ? 16 : 12} />}
       <Bg night={night} uid={uid} />
       {skyItems.map((it, i) => {

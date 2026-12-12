@@ -88,6 +88,42 @@ export function normalizeChoices(raw) {
 
 export const find = (list, id) => list.find((x) => x.id === id) || list[0];
 
+/**
+ * "Surprise me": a random hero (never "make your own"), place, lesson and
+ * mood. The length stays as chosen, because that is about bedtime, not
+ * taste. The result always differs from the current choices.
+ */
+export function surpriseChoices(current = DEFAULT_CHOICES, rand = Math.random) {
+  const base = normalizeChoices(current);
+  const pickOne = (list) => list[Math.min(list.length - 1, Math.floor(rand() * list.length))].id;
+  const heroes = HEROES.filter((h) => h.id !== 'custom');
+  for (let i = 0; i < 8; i++) {
+    const next = { ...base, hero: pickOne(heroes), setting: pickOne(SETTINGS), lesson: pickOne(LESSONS), mood: pickOne(MOODS) };
+    if (next.hero !== base.hero || next.setting !== base.setting || next.lesson !== base.lesson || next.mood !== base.mood) return next;
+  }
+  // Very unlucky dice (or a fixed test random): move to the next place so something changes.
+  const at = SETTINGS.findIndex((s) => s.id === base.setting);
+  return { ...base, hero: base.hero === 'custom' ? heroes[0].id : base.hero, setting: SETTINGS[(at + 1) % SETTINGS.length].id };
+}
+
+const PLACE_PHRASES = {
+  forest: 'in the quiet forest',
+  ocean: 'by the calm sea',
+  'space-station': 'on a friendly space station',
+  castle: 'in a cozy castle on a hill',
+  backyard: 'in the garden at home',
+};
+
+/** One sentence describing the chosen story, for the cover preview. */
+export function describeChoices(choices, customHeroText = '') {
+  const c = normalizeChoices(choices);
+  const hero = c.hero === 'custom' ? customHeroText.trim() || 'a hero of your own' : find(HEROES, c.hero).prompt;
+  const mood = { cozy: 'A cozy', funny: 'A funny', adventurous: 'An adventurous' }[c.mood] || 'A';
+  const place = PLACE_PHRASES[c.setting] || `in ${find(SETTINGS, c.setting).prompt}`;
+  const lesson = find(LESSONS, c.lesson).prompt;
+  return `${mood} story about ${hero} ${place}, all about ${lesson}.`;
+}
+
 /** Target page count and total words for a length + age range. */
 export function storyTargets(length, ageId) {
   const len = find(LENGTHS, Number(length));

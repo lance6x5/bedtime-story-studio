@@ -6,13 +6,14 @@ import { Prop, SKY_PROPS } from './props.jsx';
 /**
  * A page illustration composed from the story's scene tags: sky (time of
  * day), background (setting), weather, props and characters. Everything is
- * original SVG. Gentle CSS animations (twinkling stars, swaying trees,
- * drifting clouds) switch off with prefers-reduced-motion or `still`.
+ * original SVG, softened with a watercolour filter (wobbly edges and paper
+ * grain). Stars and lights glow once when a page opens; trees sway and
+ * clouds drift slowly. All motion stops with prefers-reduced-motion or `still`.
  */
 const SKIES = {
-  day: ['#8fd0f2', '#dff3ff'],
-  sunset: ['#a98bd6', '#ffc9a3'],
-  night: ['#141a46', '#3b3f7e'],
+  day: ['#9fd3ee', '#e8f4fa'],
+  sunset: ['#6f93bf', '#f7cfa6'],
+  night: ['#0e1b33', '#2a4a78'],
 };
 
 const STAR_POS = [
@@ -27,11 +28,11 @@ function Stars({ count = 16 }) {
         <circle
           key={i}
           className="mp-twinkle"
-          style={{ animationDelay: `${(i % 5) * 0.6}s` }}
+          style={{ animationDelay: `${(i % 5) * 0.25}s` }}
           cx={x}
           cy={y}
           r={i % 3 === 0 ? 2 : 1.3}
-          fill="#fff6d6"
+          fill="#fff3cf"
         />
       ))}
     </g>
@@ -136,8 +137,8 @@ function SpaceStation({ uid }) {
   return (
     <g>
       <g opacity=".9">
-        <circle cx="70" cy="70" r="30" fill="#6b5fc9" />
-        <path d="M46 60 q24 10 48 0 M44 78 q26 8 52 0" stroke="#8d82e6" strokeWidth="4" fill="none" />
+        <circle cx="70" cy="70" r="30" fill="#3f7fb5" />
+        <path d="M46 60 q24 10 48 0 M44 78 q26 8 52 0" stroke="#6aa0d4" strokeWidth="4" fill="none" />
         <ellipse cx="70" cy="70" rx="48" ry="10" fill="none" stroke="#f6d36b" strokeWidth="3" transform="rotate(-12 70 70)" />
       </g>
       <g opacity=".7">
@@ -151,7 +152,7 @@ function SpaceStation({ uid }) {
           <stop offset="1" stopColor="#474c72" />
         </linearGradient>
       </defs>
-      <path d="M0 0 h400 v260 h-400z M200 130 m-190 0 a190 120 0 1 0 380 0 a190 120 0 1 0 -380 0z" fill="#2e3157" fillRule="evenodd" opacity=".9" />
+      <path d="M0 0 h400 v260 h-400z M200 130 m-190 0 a190 120 0 1 0 380 0 a190 120 0 1 0 -380 0z" fill="#1f3152" fillRule="evenodd" opacity=".9" />
       <rect y="198" width="400" height="62" fill={`url(#${uid}-floor)`} />
       <path d="M0 214 h400 M80 198 v62 M200 198 v62 M320 198 v62" stroke="#8b91bb" strokeWidth="1.5" opacity=".6" />
       <circle className="mp-blink-slow" cx="28" cy="190" r="4" fill="#9ff3ff" />
@@ -161,8 +162,8 @@ function SpaceStation({ uid }) {
 }
 
 function Castle({ night }) {
-  const stone = night ? '#8d86b3' : '#e3dcef';
-  const dark = night ? '#6f6898' : '#c9bfe0';
+  const stone = night ? '#8592ad' : '#e3dcef';
+  const dark = night ? '#66789a' : '#c3cbe0';
   return (
     <g>
       <path d="M0 190 q100 -50 200 -30 q110 -40 200 6 v94 h-400z" fill={night ? '#3e6e55' : '#8fcf7f'} />
@@ -170,7 +171,7 @@ function Castle({ night }) {
         <rect x="0" y="40" width="110" height="64" fill={stone} />
         <rect x="-14" y="10" width="30" height="94" fill={dark} />
         <rect x="94" y="10" width="30" height="94" fill={dark} />
-        <path d="M-18 12 l19 -28 l19 28z M90 12 l19 -28 l19 28z" fill="#9a86f0" />
+        <path d="M-18 12 l19 -28 l19 28z M90 12 l19 -28 l19 28z" fill="#4f86c6" />
         <g className="mp-sway">
           <path d="M1 -16 v-14 l14 5 l-14 5" fill="#f08aa8" stroke="#7a5640" strokeWidth="1" />
         </g>
@@ -190,7 +191,7 @@ function Backyard({ night }) {
     <g>
       <rect y="150" width="400" height="110" fill={night ? '#3e6e55' : '#8fcf7f'} />
       <g>
-        <rect x="-10" y="80" width="90" height="120" fill={night ? '#7d6f9e' : '#f2d1b3'} />
+        <rect x="-10" y="80" width="90" height="120" fill={night ? '#6f7f9a' : '#f2d1b3'} />
         <path d="M-20 84 l60 -46 l60 46z" fill="#c96f5a" />
         <rect x="16" y="110" width="34" height="30" rx="3" fill={night ? '#ffd77a' : '#9fd3f2'} stroke="#fff" strokeWidth="3" />
         <path d="M33 110 v30 M16 125 h34" stroke="#fff" strokeWidth="2" />
@@ -225,7 +226,7 @@ function Weather({ kinds, uid }) {
     <g pointerEvents="none">
       {kinds.includes('rainbow') && (
         <g opacity=".75">
-          {['#f28b82', '#fbbc72', '#fde68a', '#a7e3a1', '#8ec5ff', '#b7a6ff'].map((c, i) => (
+          {['#f28b82', '#fbbc72', '#fde68a', '#a7e3a1', '#8ec5ff'].map((c, i) => (
             <path key={c} d={`M${40 + i * 7} 200 a${160 - i * 7} ${130 - i * 7} 0 0 1 ${320 - i * 14} 0`} stroke={c} strokeWidth="7" fill="none" />
           ))}
         </g>
@@ -306,9 +307,22 @@ export default function Scene({ tags = [], setting, hero, showFriend = false, st
       focusable="false"
       preserveAspectRatio="xMidYMid slice"
     >
-      <Sky time={plan.time} moon={plan.moon && plan.background !== 'space-station'} uid={uid} />
-      {plan.weather.includes('stars') && <Stars count={plan.background === 'space-station' ? 16 : 12} />}
-      <Bg night={night} uid={uid} />
+      <defs>
+        <filter id={`${uid}-wc`} x="-5%" y="-5%" width="110%" height="110%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="7" result="n" />
+          <feDisplacementMap in="SourceGraphic" in2="n" scale="4" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+        <filter id={`${uid}-grain`} x="0" y="0" width="100%" height="100%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3" />
+          <feColorMatrix values="0 0 0 0 0.35  0 0 0 0 0.3  0 0 0 0 0.22  0 0 0 0.9 -0.32" />
+        </filter>
+      </defs>
+      {/* Slightly oversized so the wobbly watercolour edges fall outside the frame. */}
+      <g filter={`url(#${uid}-wc)`} transform="translate(-6 -5) scale(1.03 1.04)">
+        <Sky time={plan.time} moon={plan.moon && plan.background !== 'space-station'} uid={uid} />
+        {plan.weather.includes('stars') && <Stars count={plan.background === 'space-station' ? 16 : 12} />}
+        <Bg night={night} uid={uid} />
+      </g>
       {skyItems.map((it, i) => {
         const [x, y] = SKY_SLOTS[i];
         const C = it.kind === 'char' ? COMPANIONS_ART[it.name] : null;
@@ -319,7 +333,7 @@ export default function Scene({ tags = [], setting, hero, showFriend = false, st
         );
       })}
       <Weather kinds={plan.weather} uid={uid} />
-      {night && <rect width="400" height="260" fill="#0b1033" opacity=".18" pointerEvents="none" />}
+      {night && <rect width="400" height="260" fill="#0a1426" opacity=".16" pointerEvents="none" />}
       {ground.map((p, i) => {
         const [x, y] = GROUND_SLOTS[i];
         return (
@@ -347,6 +361,7 @@ export default function Scene({ tags = [], setting, hero, showFriend = false, st
           <Friend />
         </g>
       )}
+      <rect width="400" height="260" filter={`url(#${uid}-grain)`} opacity=".55" pointerEvents="none" className="scene-grain" />
     </svg>
   );
 }

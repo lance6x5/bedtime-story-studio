@@ -18,12 +18,12 @@ export function Bunny() {
       <ellipse cx="9" cy="-74" rx="6" ry="20" fill="#d9d4e6" transform="rotate(12 9 -74)" />
       <ellipse cx="9" cy="-74" rx="3" ry="14" fill="#f6b8c8" transform="rotate(12 9 -74)" />
       <circle cx="0" cy="-48" r="17" fill="#e4e0ef" />
-      <circle cx="-6" cy="-50" r="2.6" fill="#2a2350" />
-      <circle cx="7" cy="-50" r="2.6" fill="#2a2350" />
+      <circle cx="-6" cy="-50" r="2.6" fill="#1d2a44" />
+      <circle cx="7" cy="-50" r="2.6" fill="#1d2a44" />
       <circle cx="-5.3" cy="-51" r=".9" fill="#fff" />
       <circle cx="7.7" cy="-51" r=".9" fill="#fff" />
       <ellipse cx="1" cy="-43" rx="2.6" ry="2" fill="#f08aa8" />
-      <path d="M-3 -40 q4 3 8 0" stroke="#2a2350" strokeWidth="1.3" fill="none" strokeLinecap="round" />
+      <path d="M-3 -40 q4 3 8 0" stroke="#1d2a44" strokeWidth="1.3" fill="none" strokeLinecap="round" />
       <circle cx="-11" cy="-43" r="3" fill="#f6b8c8" opacity=".7" />
       <circle cx="13" cy="-43" r="3" fill="#f6b8c8" opacity=".7" />
       <ellipse cx="-10" cy="-3" rx="8" ry="4" fill="#f4f1fa" />
@@ -74,8 +74,8 @@ export function Dragon() {
       </g>
       <circle cx="0" cy="-56" r="18" fill="#f19db1" />
       <path d="M-10 -70 l-3 -10 l8 6 z M8 -71 l4 -10 l3 11 z" fill="#ffe2b8" />
-      <circle cx="-6" cy="-58" r="3.6" fill="#2a2350" />
-      <circle cx="7" cy="-58" r="3.6" fill="#2a2350" />
+      <circle cx="-6" cy="-58" r="3.6" fill="#1d2a44" />
+      <circle cx="7" cy="-58" r="3.6" fill="#1d2a44" />
       <circle cx="-5" cy="-59.4" r="1.2" fill="#fff" />
       <circle cx="8" cy="-59.4" r="1.2" fill="#fff" />
       <ellipse cx="1" cy="-48" rx="9" ry="5" fill="#f7b3c3" />
@@ -125,9 +125,9 @@ export function Sprite() {
         strokeWidth="2"
         strokeLinejoin="round"
       />
-      <circle cx="-6" cy="-50" r="2.8" fill="#2a2350" />
-      <circle cx="6" cy="-50" r="2.8" fill="#2a2350" />
-      <path d="M-4 -43 q4 3 8 0" stroke="#2a2350" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+      <circle cx="-6" cy="-50" r="2.8" fill="#1d2a44" />
+      <circle cx="6" cy="-50" r="2.8" fill="#1d2a44" />
+      <path d="M-4 -43 q4 3 8 0" stroke="#1d2a44" strokeWidth="1.5" fill="none" strokeLinecap="round" />
       <circle cx="-11" cy="-44" r="3" fill="#f6a6a0" opacity=".7" />
       <circle cx="11" cy="-44" r="3" fill="#f6a6a0" opacity=".7" />
       <path d="M-8 -14 v10 M8 -14 v10" stroke="#e9b93e" strokeWidth="4" strokeLinecap="round" />
@@ -140,18 +140,18 @@ export function Friend() {
   return (
     <g className="mp-bob mp-bob-b">
       <ellipse cx="0" cy="-2" rx="18" ry="5" fill="#000" opacity=".12" />
-      <rect x="-11" y="-20" width="9" height="18" rx="4" fill="#7c6fd6" />
-      <rect x="2" y="-20" width="9" height="18" rx="4" fill="#7c6fd6" />
-      <rect x="-15" y="-52" width="30" height="36" rx="11" fill="#8f83e6" />
+      <rect x="-11" y="-20" width="9" height="18" rx="4" fill="#4a7fc0" />
+      <rect x="2" y="-20" width="9" height="18" rx="4" fill="#4a7fc0" />
+      <rect x="-15" y="-52" width="30" height="36" rx="11" fill="#6c9fd6" />
       <path d="M-6 -42 l1.5 3 3.2.4 -2.3 2.2.6 3.2 -3 -1.6 -3 1.6.6 -3.2 -2.3 -2.2 3.2 -.4z" fill="#f6d36b" />
       <path d="M7 -30 l1.2 2.4 2.6.3 -1.9 1.8.5 2.6 -2.4 -1.3 -2.4 1.3.5 -2.6 -1.9 -1.8 2.6 -.3z" fill="#f6d36b" />
-      <rect x="-22" y="-50" width="8" height="22" rx="4" fill="#8f83e6" transform="rotate(14 -18 -50)" />
-      <rect x="14" y="-50" width="8" height="22" rx="4" fill="#8f83e6" transform="rotate(-14 18 -50)" />
+      <rect x="-22" y="-50" width="8" height="22" rx="4" fill="#6c9fd6" transform="rotate(14 -18 -50)" />
+      <rect x="14" y="-50" width="8" height="22" rx="4" fill="#6c9fd6" transform="rotate(-14 18 -50)" />
       <circle cx="0" cy="-66" r="15" fill="#e8b48f" />
       <path d="M-15 -68 q2 -16 15 -16 q14 0 15 15 q-8 -8 -16 -8 q-8 0 -14 9z" fill="#5a3b2e" />
-      <circle cx="-5" cy="-65" r="2" fill="#2a2350" />
-      <circle cx="5" cy="-65" r="2" fill="#2a2350" />
-      <path d="M-3 -59 q3 2.5 6 0" stroke="#2a2350" strokeWidth="1.3" fill="none" strokeLinecap="round" />
+      <circle cx="-5" cy="-65" r="2" fill="#1d2a44" />
+      <circle cx="5" cy="-65" r="2" fill="#1d2a44" />
+      <path d="M-3 -59 q3 2.5 6 0" stroke="#1d2a44" strokeWidth="1.3" fill="none" strokeLinecap="round" />
       <circle cx="-9" cy="-60" r="2.6" fill="#f08aa8" opacity=".5" />
       <circle cx="9" cy="-60" r="2.6" fill="#f08aa8" opacity=".5" />
     </g>
@@ -165,8 +165,8 @@ export function Owl() {
       <ellipse cx="0" cy="-16" rx="9" ry="11" fill="#e9d3b4" />
       <circle cx="-6" cy="-28" r="6" fill="#fff" />
       <circle cx="6" cy="-28" r="6" fill="#fff" />
-      <circle className="mp-blink-slow" cx="-6" cy="-28" r="3" fill="#2a2350" />
-      <circle className="mp-blink-slow" cx="6" cy="-28" r="3" fill="#2a2350" />
+      <circle className="mp-blink-slow" cx="-6" cy="-28" r="3" fill="#1d2a44" />
+      <circle className="mp-blink-slow" cx="6" cy="-28" r="3" fill="#1d2a44" />
       <path d="M-2 -23 l2 4 l2 -4z" fill="#f2a541" />
       <path d="M-12 -36 l-2 -6 l7 3z M12 -36 l2 -6 l-7 3z" fill="#a07a5a" />
       <path d="M-5 -2 v3 M5 -2 v3" stroke="#f2a541" strokeWidth="2" strokeLinecap="round" />
@@ -181,7 +181,7 @@ export function Cat() {
       <ellipse cx="0" cy="-12" rx="16" ry="12" fill="#f2a35e" />
       <circle cx="-8" cy="-28" r="11" fill="#f5b375" />
       <path d="M-17 -33 l1 -10 l7 6z M1 -34 l-1 -10 l-6 6z" fill="#f5b375" />
-      <path d="M-12 -28 q2 -2 4 0 M-5 -28 q2 -2 4 0" stroke="#2a2350" strokeWidth="1.4" fill="none" strokeLinecap="round" />
+      <path d="M-12 -28 q2 -2 4 0 M-5 -28 q2 -2 4 0" stroke="#1d2a44" strokeWidth="1.4" fill="none" strokeLinecap="round" />
       <circle cx="-8" cy="-24" r="1.4" fill="#d9708c" />
     </g>
   );
@@ -193,7 +193,7 @@ export function Fish() {
       <path d="M14 -10 l12 -8 v16z" fill="#f2a541" />
       <ellipse cx="0" cy="-10" rx="16" ry="10" fill="#f6b85c" />
       <path d="M-2 -18 q4 8 0 16" stroke="#fff" strokeWidth="2.5" fill="none" opacity=".8" />
-      <circle cx="-8" cy="-12" r="2" fill="#2a2350" />
+      <circle cx="-8" cy="-12" r="2" fill="#1d2a44" />
     </g>
   );
 }
@@ -204,7 +204,7 @@ export function Bird() {
       <ellipse cx="0" cy="0" rx="10" ry="7" fill="#6aa8ff" />
       <circle cx="-8" cy="-5" r="5" fill="#7db5ff" />
       <path d="M-13 -5 l-5 1 l5 2z" fill="#f2a541" />
-      <circle cx="-9" cy="-6" r="1" fill="#2a2350" />
+      <circle cx="-9" cy="-6" r="1" fill="#1d2a44" />
       <path d="M-2 -3 q6 -12 12 -6 q-6 2 -12 6z" fill="#4f8fe6" />
     </g>
   );
@@ -214,10 +214,10 @@ export function Butterfly() {
   return (
     <g className="mp-flap">
       <ellipse cx="-6" cy="-4" rx="7" ry="9" fill="#f08aa8" />
-      <ellipse cx="6" cy="-4" rx="7" ry="9" fill="#b7a6ff" />
+      <ellipse cx="6" cy="-4" rx="7" ry="9" fill="#8fb4f0" />
       <ellipse cx="-5" cy="6" rx="4" ry="5" fill="#f6b8c8" />
-      <ellipse cx="5" cy="6" rx="4" ry="5" fill="#d3c9ff" />
-      <rect x="-1" y="-8" width="2" height="18" rx="1" fill="#2a2350" />
+      <ellipse cx="5" cy="6" rx="4" ry="5" fill="#c9d6f5" />
+      <rect x="-1" y="-8" width="2" height="18" rx="1" fill="#1d2a44" />
     </g>
   );
 }
@@ -228,7 +228,7 @@ export function Snail() {
       <path d="M-18 0 h30 q6 0 6 -6 l2 -10" stroke="#c9b28a" strokeWidth="6" fill="none" strokeLinecap="round" />
       <circle cx="-2" cy="-14" r="12" fill="#e9a66b" />
       <path d="M-2 -14 m-6 0 a6 6 0 1 1 6 6 a3 3 0 1 1 -3 -3" stroke="#c77e48" strokeWidth="2" fill="none" />
-      <circle cx="20" cy="-17" r="1.5" fill="#2a2350" />
+      <circle cx="20" cy="-17" r="1.5" fill="#1d2a44" />
     </g>
   );
 }
@@ -239,8 +239,8 @@ export function Frog() {
       <ellipse cx="0" cy="-10" rx="16" ry="11" fill="#77c46e" />
       <circle cx="-7" cy="-20" r="6" fill="#77c46e" />
       <circle cx="7" cy="-20" r="6" fill="#77c46e" />
-      <circle className="mp-blink-slow" cx="-7" cy="-21" r="2.6" fill="#2a2350" />
-      <circle className="mp-blink-slow" cx="7" cy="-21" r="2.6" fill="#2a2350" />
+      <circle className="mp-blink-slow" cx="-7" cy="-21" r="2.6" fill="#1d2a44" />
+      <circle className="mp-blink-slow" cx="7" cy="-21" r="2.6" fill="#1d2a44" />
       <path d="M-6 -9 q6 5 12 0" stroke="#2f6b2a" strokeWidth="1.6" fill="none" strokeLinecap="round" />
     </g>
   );

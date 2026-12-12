@@ -45,8 +45,8 @@ const P = {
     <g>
       <path d="M-18 0 l18 -5 l18 5 v-20 l-18 -5 l-18 5z" fill="#fff8ec" stroke="#b9a37f" strokeWidth="1.5" />
       <path d="M0 -5 v-20" stroke="#b9a37f" strokeWidth="1.5" />
-      <path d="M-14 -16 l10 -3 M-14 -11 l10 -3 M4 -19 l10 3 M4 -14 l10 3" stroke="#c7b6e8" strokeWidth="1.5" />
-      <path d="M-18 0 l18 -5 l18 5 v3 l-18 -5 l-18 5z" fill="#7c6fd6" />
+      <path d="M-14 -16 l10 -3 M-14 -11 l10 -3 M4 -19 l10 3 M4 -14 l10 3" stroke="#b9c9e3" strokeWidth="1.5" />
+      <path d="M-18 0 l18 -5 l18 5 v3 l-18 -5 l-18 5z" fill="#4a7fc0" />
     </g>
   ),
   lantern: () => (
@@ -81,8 +81,8 @@ const P = {
   ),
   planet: () => (
     <g>
-      <circle cx="0" cy="0" r="16" fill="#b7a6ff" />
-      <path d="M-10 -6 q10 4 20 -2 M-12 4 q12 4 22 0" stroke="#9a86f0" strokeWidth="3" fill="none" />
+      <circle cx="0" cy="0" r="16" fill="#8fb4f0" />
+      <path d="M-10 -6 q10 4 20 -2 M-12 4 q12 4 22 0" stroke="#4f86c6" strokeWidth="3" fill="none" />
       <ellipse cx="0" cy="0" rx="28" ry="7" fill="none" stroke="#f6d36b" strokeWidth="2.5" transform="rotate(-15)" />
     </g>
   ),
@@ -96,7 +96,7 @@ const P = {
     <g className="mp-sway-sky">
       <path d="M0 -18 l14 16 l-14 20 l-14 -20z" fill="#f08aa8" />
       <path d="M0 -18 v38 M-14 -2 h28" stroke="#fff" strokeWidth="1.5" />
-      <path d="M0 20 q-8 12 4 22 q10 10 -2 24" stroke="#7c6fd6" strokeWidth="1.5" fill="none" />
+      <path d="M0 20 q-8 12 4 22 q10 10 -2 24" stroke="#4a7fc0" strokeWidth="1.5" fill="none" />
     </g>
   ),
   ball: () => (
@@ -112,8 +112,8 @@ const P = {
       <ellipse cx="0" cy="-10" rx="12" ry="11" fill="#c99670" />
       <circle cx="0" cy="-26" r="10" fill="#c99670" />
       <ellipse cx="0" cy="-23" rx="4" ry="3" fill="#ead2b8" />
-      <circle cx="-4" cy="-28" r="1.5" fill="#2a2350" />
-      <circle cx="4" cy="-28" r="1.5" fill="#2a2350" />
+      <circle cx="-4" cy="-28" r="1.5" fill="#1d2a44" />
+      <circle cx="4" cy="-28" r="1.5" fill="#1d2a44" />
     </g>
   ),
   blanket: () => (
@@ -127,13 +127,13 @@ const P = {
     <g>
       <rect x="-14" y="-16" width="28" height="16" rx="3" fill="#f6c3d2" />
       <path d="M-14 -12 q4 4 7 0 q4 4 7 0 q4 4 7 0 q4 4 7 0" stroke="#fff" strokeWidth="2" fill="none" />
-      <rect x="-1.5" y="-26" width="3" height="10" fill="#b7a6ff" />
+      <rect x="-1.5" y="-26" width="3" height="10" fill="#8fb4f0" />
       <path className="mp-glow" d="M0 -32 q3 3 0 6 q-3 -3 0 -6" fill="#f2a541" />
     </g>
   ),
   gift: () => (
     <g>
-      <rect x="-12" y="-20" width="24" height="20" rx="2" fill="#7c6fd6" />
+      <rect x="-12" y="-20" width="24" height="20" rx="2" fill="#4a7fc0" />
       <rect x="-2" y="-20" width="4" height="20" fill="#f6d36b" />
       <path d="M0 -20 q-10 -8 -8 -2 q2 3 8 2 q6 1 8 -2 q2 -6 -8 2" fill="#f6d36b" />
     </g>
@@ -163,7 +163,7 @@ const P = {
     <g>
       <rect x="-34" y="-30" width="6" height="30" rx="2" fill="#9a6b4f" />
       <rect x="28" y="-20" width="6" height="20" rx="2" fill="#9a6b4f" />
-      <rect x="-30" y="-16" width="62" height="10" rx="3" fill="#b7a6ff" />
+      <rect x="-30" y="-16" width="62" height="10" rx="3" fill="#8fb4f0" />
       <ellipse cx="-18" cy="-20" rx="10" ry="5" fill="#fff" />
       <path d="M-8 -16 q20 -10 40 0z" fill="#9fd3c7" />
     </g>

@@ -28,7 +28,11 @@ export const DEFAULT_SETTINGS = {
   voiceURI: '',
   rate: 0.9,
   sleepy: false,
+  // Story text size in the reader: 1 (normal) to 4 (largest). Not secret.
+  textSize: 2,
 };
+
+export const TEXT_SIZES = [1, 2, 3, 4];
 
 /** Normalise stored settings (unknown fields dropped, maps forced to objects). */
 export function migrateSettings(raw) {
@@ -52,6 +56,7 @@ export function migrateSettings(raw) {
   const r = Number(s.rate);
   s.rate = Number.isFinite(r) ? Math.min(1.5, Math.max(0.5, r)) : DEFAULT_SETTINGS.rate;
   s.sleepy = s.sleepy === true;
+  s.textSize = TEXT_SIZES.includes(Number(s.textSize)) ? Number(s.textSize) : DEFAULT_SETTINGS.textSize;
   return s;
 }
 

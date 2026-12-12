@@ -11,6 +11,7 @@ export const STORES = ['stories'];
 const LS_PREFIX = 'moonpage.store.';
 export const LS_DRAFT = 'moonpage.choices';
 export const LS_FAVORITES = 'moonpage.favorites';
+export const LS_BOOKMARKS = 'moonpage.bookmarks';
 
 let dbPromise = null;
 
@@ -130,7 +131,17 @@ export function saveFavorites(list) {
   return lsSet(LS_FAVORITES, list);
 }
 
-/** Delete everything this app stores locally (stories, choices, favourites). Settings/keys are cleared separately. */
+/** Last page read per story (see bookmarks.js). */
+export function loadBookmarks() {
+  const v = lsGet(LS_BOOKMARKS, {});
+  return v && typeof v === 'object' && !Array.isArray(v) ? v : {};
+}
+
+export function saveBookmarks(map) {
+  return lsSet(LS_BOOKMARKS, map);
+}
+
+/** Delete everything this app stores locally (stories, choices, favourites, bookmarks). Settings/keys are cleared separately. */
 export async function clearAllData() {
   for (const s of STORES) {
     try {
@@ -142,4 +153,5 @@ export async function clearAllData() {
   }
   lsRemove(LS_DRAFT);
   lsRemove(LS_FAVORITES);
+  lsRemove(LS_BOOKMARKS);
 }

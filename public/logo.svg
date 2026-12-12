@@ -1,16 +1,16 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 120" role="img" aria-label="Moonpage - Gentle stories for sleepy heads">
   <style>
-    .mp-word { fill: #2a2350; }
-    .mp-tag { fill: #5b5486; }
+    .mp-word { fill: #1d2a44; }
+    .mp-tag { fill: #4e5a72; }
     @media (prefers-color-scheme: dark) {
-      .mp-word { fill: #f4f1ff; }
-      .mp-tag { fill: #c9c2f0; }
+      .mp-word { fill: #f4ecda; }
+      .mp-tag { fill: #b8c3d8; }
     }
   </style>
   <defs>
     <linearGradient id="mpl-bg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0" stop-color="#241c63"/>
-      <stop offset="1" stop-color="#5241b5"/>
+      <stop offset="0" stop-color="#0e1b33"/>
+      <stop offset="1" stop-color="#24426e"/>
     </linearGradient>
     <mask id="mpl-cres">
       <rect width="64" height="64" fill="#fff"/>
@@ -26,7 +26,7 @@
     <path d="M8 43.5c8-4 16-4 24 0v13c-8-4-16-4-24 0z" fill="#fff8ea"/>
     <path d="M32 43.5c8-4 16-4 24 0v13c-8-4-16-4-24 0z" fill="#efe2c4"/>
     <path d="M32 43.5v13" stroke="#cdb98f" stroke-width="1.2"/>
-    <path d="M12 47.5c5-2 10-2 15 0M12 51.5c5-2 10-2 15 0M37 47.5c5-2 10-2 15 0M37 51.5c5-2 10-2 15 0" stroke="#b7a6e8" stroke-width="1.4" fill="none" stroke-linecap="round"/>
+    <path d="M12 47.5c5-2 10-2 15 0M12 51.5c5-2 10-2 15 0M37 47.5c5-2 10-2 15 0M37 51.5c5-2 10-2 15 0" stroke="#8fa9c9" stroke-width="1.4" fill="none" stroke-linecap="round"/>
   </g>
   <text x="118" y="68" class="mp-word" font-family="Georgia, 'Iowan Old Style', 'Palatino Linotype', serif" font-size="52" font-weight="700" letter-spacing="-.5">Moonpage</text>
   <text x="120" y="96" class="mp-tag" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="18">Gentle stories for sleepy heads</text>

@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useId, useMemo, useRef, useState } from 'react';
 import Scene from './art/Scene.jsx';
 import Icon from './Icon.jsx';
+import Moon from './Moon.jsx';
+import { readingPhase } from '../lib/moon.js';
+import { TEXT_SIZES } from '../lib/settings.js';
 import { personalizeStory } from '../lib/name.js';
 import { tokenizeWords, wordIndexAt, splitSentences, speechParams, sortVoices, autoTurnSeconds } from '../lib/speech.js';
 import { isEditable } from '../lib/browser.js';
@@ -43,11 +46,14 @@ function HighlightedText({ text, tokens, current }) {
  * swipe, tap, buttons or arrow keys, read-aloud with word highlighting,
  * voice + speed controls and Sleepy mode (dimmer, slower, auto page-turn).
  */
-export default function ReaderPage({ story, settings, onSettingsChange, isFavorite, onToggleFavorite }) {
+export default function ReaderPage({ story, settings, onSettingsChange, isFavorite, onToggleFavorite, initialPage = 0, onPageChange }) {
   const uid = useId();
   const s = useMemo(() => personalizeStory(story, settings.childName), [story, settings.childName]);
   const total = s.pages.length;
-  const [index, setIndex] = useState(0); // total === "The End" page
+  const startAt = initialPage > 0 && initialPage < total ? initialPage : 0;
+  const [index, setIndex] = useState(startAt); // total === "The End" page
+  const [turn, setTurn] = useState('open'); // which way the last page turned, for the page-turn motion
+  const [resumed, setResumed] = useState(startAt > 0);
   const [reading, setReading] = useState(false);
   const [word, setWord] = useState(-1);
   const [showVoice, setShowVoice] = useState(false);
@@ -66,10 +72,21 @@ export default function ReaderPage({ story, settings, onSettingsChange, isFavori
     (to) => {
       clearTimeout(turnTimer.current);
       setWord(-1);
-      setIndex((i) => Math.max(0, Math.min(total, typeof to === 'function' ? to(i) : to)));
+      setResumed(false);
+      setIndex((i) => {
+        const n = Math.max(0, Math.min(total, typeof to === 'function' ? to(i) : to));
+        if (n !== i) setTurn(n > i ? 'next' : 'prev');
+        return n;
+      });
     },
     [total]
   );
+
+  // Remember the page (App keeps the bookmark; the first page and The End clear it).
+  useEffect(() => {
+    onPageChange?.(index, total);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [index, total]);
   const next = useCallback(() => go((i) => i + 1), [go]);
   const prev = useCallback(() => go((i) => i - 1), [go]);
 
@@ -198,59 +215,84 @@ export default function ReaderPage({ story, settings, onSettingsChange, isFavori
 
   const scenes = s.pages.map((p) => p.scene);
   const heroId = story.choices?.hero;
+  const size = TEXT_SIZES.includes(settings.textSize) ? settings.textSize : 2;
+  const setSize = (d) => onSettingsChange({ textSize: Math.max(TEXT_SIZES[0], Math.min(TEXT_SIZES[TEXT_SIZES.length - 1], size + d)) });
 
   return (
-    <article className="reader" aria-labelledby={`${uid}-title`} data-sleepy={sleepy || undefined}>
+    <article className="reader" aria-labelledby={`${uid}-title`} data-sleepy={sleepy || undefined} data-size={size}>
       <header className="reader-head">
+        <a className="back-link" href="#/library">
+          <Icon name="back" size={18} /> Library
+        </a>
         <h1 id={`${uid}-title`}>{s.title}</h1>
         <div className="reader-tools">
           <button
             type="button"
-            className={`btn icon-text${isFavorite ? ' fav-on' : ''}`}
+            className={`btn quiet icon-text${isFavorite ? ' fav-on' : ''}`}
             aria-pressed={isFavorite}
             onClick={onToggleFavorite}
           >
             <Icon name="star" /> {isFavorite ? 'Favourite' : 'Add to favourites'}
           </button>
-          <a className="btn icon-text" href={`#/print/${story.id}`}>
+          <a className="btn quiet icon-text" href={`#/print/${story.id}`}>
             <Icon name="print" /> Print
           </a>
         </div>
       </header>
 
-      <div className="reader-stage" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
-        {!atEnd ? (
-          <>
-            <button type="button" className="picture-btn" onClick={onPictureClick} aria-label="Turn the page (tap the left side to go back)">
+      {resumed && (
+        <p className="resume-note" role="status">
+          <Icon name="bookmark" size={18} /> We kept your place: page {index + 1}.{' '}
+          <button type="button" className="link-btn" onClick={() => go(0)}>
+            Start from the beginning
+          </button>
+        </p>
+      )}
+
+      <div className="book" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
+        <div className={`spread turn-${turn}`} key={index}>
+          <div className="leaf leaf-picture">
+            {!atEnd ? (
+              <button type="button" className="picture-btn" onClick={onPictureClick} aria-label="Turn the page (tap the left side to go back)">
+                <Scene tags={scenes[index]} setting={story.choices?.setting} hero={heroId} showFriend={false} className="page-scene" />
+              </button>
+            ) : (
               <Scene
-                key={index}
-                tags={scenes[index]}
+                tags={['night', 'stars', 'moon']}
                 setting={story.choices?.setting}
                 hero={heroId}
-                showFriend={false}
                 className="page-scene"
+                title="The end: the hero asleep under the stars"
               />
-            </button>
-            <div className="story-text-wrap" ref={textRef} aria-live="off">
-              <HighlightedText text={page.text} tokens={tokens} current={word} />
-            </div>
-          </>
-        ) : (
-          <div className="the-end">
-            <Scene tags={['night', 'stars', 'moon']} setting={story.choices?.setting} hero={heroId} className="page-scene" title="The end: the hero asleep under the stars" />
-            <h2>The End</h2>
-            <p className="moral">{s.moral}</p>
-            <p className="goodnight">Goodnight, sleep tight.</p>
-            <div className="actions center">
-              <button type="button" className="btn" onClick={() => go(0)}>
-                Read it again
-              </button>
-              <a className="btn primary" href="#/library">
-                Choose another story
-              </a>
-            </div>
+            )}
           </div>
-        )}
+          <div className="leaf leaf-text">
+            {!atEnd ? (
+              <>
+                <div className="story-text-wrap" ref={textRef} aria-live="off">
+                  <HighlightedText text={page.text} tokens={tokens} current={word} />
+                </div>
+                <span className="folio" aria-hidden="true">
+                  {index + 1}
+                </span>
+              </>
+            ) : (
+              <div className="the-end">
+                <h2>The End</h2>
+                <p className="moral">{s.moral}</p>
+                <p className="goodnight">Goodnight, sleep tight.</p>
+                <div className="actions center">
+                  <button type="button" className="btn" onClick={() => go(0)}>
+                    Read it again
+                  </button>
+                  <a className="btn primary" href="#/library">
+                    Choose another story
+                  </a>
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
       </div>
 
       <nav className="page-nav" aria-label="Pages">
@@ -258,7 +300,8 @@ export default function ReaderPage({ story, settings, onSettingsChange, isFavori
           <Icon name="prev" size={26} />
         </button>
         <p className="page-count" aria-live="polite">
-          {atEnd ? 'The End' : `Page ${index + 1} of ${total}`}
+          <Moon phase={readingPhase(index, total)} size={34} className="page-moon" />
+          <span>{atEnd ? 'The End' : `Page ${index + 1} of ${total}`}</span>
         </p>
         <button type="button" className="btn round" onClick={next} disabled={atEnd} aria-label="Next page">
           <Icon name="next" size={26} />
@@ -267,31 +310,49 @@ export default function ReaderPage({ story, settings, onSettingsChange, isFavori
 
       <div className="reader-controls">
         {canSpeak ? (
-          <button type="button" className="btn primary icon-text" onClick={toggleReading} aria-pressed={reading}>
-            <Icon name={reading ? 'stop' : 'play'} /> {reading ? 'Stop reading' : 'Read to me'}
+          <button type="button" className="btn primary big icon-text read-btn" onClick={toggleReading} aria-pressed={reading}>
+            <Icon name={reading ? 'stop' : 'play'} size={22} /> {reading ? 'Stop reading' : 'Read to me'}
           </button>
         ) : (
           <p className="small muted">Read-aloud is not available in this browser.</p>
         )}
-        <button
-          type="button"
-          className={`btn icon-text${sleepy ? ' sleepy-on' : ''}`}
-          aria-pressed={sleepy}
-          onClick={() => onSettingsChange({ sleepy: !sleepy })}
-        >
-          <Icon name="moon" /> Sleepy mode {sleepy ? 'on' : 'off'}
-        </button>
-        {canSpeak && (
-          <button type="button" className="btn icon-text" aria-expanded={showVoice} aria-controls={`${uid}-voice`} onClick={() => setShowVoice((v) => !v)}>
-            <Icon name="voice" /> Voice
+        <div className="control-group">
+          <button
+            type="button"
+            className={`btn quiet icon-text${sleepy ? ' sleepy-on' : ''}`}
+            aria-pressed={sleepy}
+            onClick={() => onSettingsChange({ sleepy: !sleepy })}
+          >
+            <Icon name="moon" /> Sleepy mode {sleepy ? 'on' : 'off'}
           </button>
-        )}
+          {canSpeak && (
+            <button
+              type="button"
+              className="btn quiet icon-text"
+              aria-expanded={showVoice}
+              aria-controls={`${uid}-voice`}
+              onClick={() => setShowVoice((v) => !v)}
+            >
+              <Icon name="voice" /> Voice
+            </button>
+          )}
+          <div className="text-size" role="group" aria-label={`Text size ${size} of ${TEXT_SIZES.length}`}>
+            <button type="button" className="btn quiet round" onClick={() => setSize(-1)} disabled={size <= TEXT_SIZES[0]} aria-label="Smaller text">
+              <Icon name="textSmaller" size={22} />
+            </button>
+            <button
+              type="button"
+              className="btn quiet round"
+              onClick={() => setSize(1)}
+              disabled={size >= TEXT_SIZES[TEXT_SIZES.length - 1]}
+              aria-label="Bigger text"
+            >
+              <Icon name="textLarger" size={22} />
+            </button>
+          </div>
+        </div>
       </div>
-      {sleepy && (
-        <p className="small muted center">
-          Sleepy mode: dimmer colours, a slower voice, and pages turn by themselves.
-        </p>
-      )}
+      {sleepy && <p className="sleepy-note">Sleepy mode: dimmer colours, a slower voice, and the pages turn by themselves.</p>}
 
       {showVoice && canSpeak && (
         <div id={`${uid}-voice`} className="panel voice-panel">

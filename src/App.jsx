@@ -3,13 +3,14 @@ import { useHashRoute, navigate } from './hooks.js';
 import { loadSettings, saveSettings, clearSettings, effectiveModel } from './lib/settings.js';
 import { createKeyStore } from './lib/keyStore.js';
 import { PROVIDER_IDS, getProvider } from './lib/providers/index.js';
-import { getAll, put, remove, replaceAll, loadDraft, saveDraft, loadFavorites, saveFavorites, clearAllData } from './lib/db.js';
-import { normalizeChoices, DEFAULT_CHOICES } from './lib/options.js';
+import { getAll, put, remove, replaceAll, loadDraft, saveDraft, loadFavorites, saveFavorites, loadBookmarks, saveBookmarks, clearAllData } from './lib/db.js';
+import { normalizeChoices, DEFAULT_CHOICES, storyTargets } from './lib/options.js';
 import { buildStoryRequest, generateStory } from './lib/generate.js';
 import { makeRecord, normalizeRecord, sortStories, toggleFavorite } from './lib/library.js';
 import { mergeById } from './lib/backup.js';
 import { SAMPLE_STORIES, SAMPLE_IDS } from './lib/samples.js';
 import { UNLOCK_MS, isUnlocked } from './lib/gate.js';
+import { normalizeBookmarks, setBookmark, resumePage } from './lib/bookmarks.js';
 import Header from './components/Header.jsx';
 import Footer from './components/Footer.jsx';
 import BuilderPage from './components/BuilderPage.jsx';
@@ -20,6 +21,7 @@ import ParentPage from './components/ParentPage.jsx';
 import ApproveDialog from './components/ApproveDialog.jsx';
 import Modal from './components/Modal.jsx';
 import Icon from './components/Icon.jsx';
+import Moon from './components/Moon.jsx';
 
 /** Friendly words for the child, plus a detail line for the grown-up. */
 function failureMessage(gen) {
@@ -44,6 +46,7 @@ export default function App() {
   const [stories, setStories] = useState([]);
   const [loaded, setLoaded] = useState(false);
   const [favorites, setFavorites] = useState(loadFavorites);
+  const [bookmarks, setBookmarks] = useState(() => normalizeBookmarks(loadBookmarks()));
   const [choices, setChoices] = useState(() => normalizeChoices(loadDraft() || DEFAULT_CHOICES));
   const [unlockedUntil, setUnlockedUntil] = useState(0); // memory only
   const [now, setNow] = useState(Date.now());
@@ -118,6 +121,17 @@ export default function App() {
     });
   };
 
+  const onPageChange = useCallback((id, page, total) => {
+    setBookmarks((m) => {
+      const cur = m[id];
+      if ((page < 1 || page >= total) && !cur) return m;
+      if (cur && cur.page === page) return m;
+      const next = setBookmark(m, id, page, total);
+      saveBookmarks(next);
+      return next;
+    });
+  }, []);
+
   const onDelete = async (id) => {
     if (SAMPLE_IDS.has(id)) return;
     await remove('stories', id);
@@ -148,7 +162,9 @@ export default function App() {
     setApprove(null);
     const ctrl = new AbortController();
     genCtrl.current = ctrl;
-    setGen({ status: 'running', attempt: 1, chars: 0 });
+    // Roughly how many characters the reply will be, so the moon can wax as the words arrive.
+    const expected = storyTargets(request.choices.length, settings.ageRange).words * 6.5 + 400;
+    setGen({ status: 'running', attempt: 1, chars: 0, expected });
     try {
       const res = await generateStory({
         provider,
@@ -197,6 +213,7 @@ export default function App() {
     keyStore.forgetAll();
     setStories([]);
     setFavorites([]);
+    setBookmarks({});
     setChoices(normalizeChoices(DEFAULT_CHOICES));
     setSettings(loadSettings());
     setKeyVersion((v) => v + 1);
@@ -215,6 +232,7 @@ export default function App() {
       <LibraryPage
         stories={allStories}
         favorites={favorites}
+        bookmarks={bookmarks}
         childName={settings.childName}
         onToggleFavorite={onToggleFavorite}
         onDelete={onDelete}
@@ -225,15 +243,17 @@ export default function App() {
     const story = allStories.find((s) => s.id === param);
     if (!story) {
       content = loaded ? (
-        <section className="narrow center">
-          <h1>Story not found</h1>
-          <p className="muted">It may have been deleted, or it was saved in a different browser.</p>
+        <section className="narrow empty paper">
+          <h1>We couldn't find that story</h1>
+          <p>It may have been deleted, or it was saved in a different browser.</p>
           <a className="btn primary" href="#/library">
             Go to the library
           </a>
         </section>
       ) : (
-        <p className="muted">Loading…</p>
+        <p className="muted" role="status">
+          Opening the book…
+        </p>
       );
     } else if (page === '/read') {
       content = (
@@ -244,6 +264,8 @@ export default function App() {
           onSettingsChange={updateSettings}
           isFavorite={favorites.includes(story.id)}
           onToggleFavorite={() => onToggleFavorite(story.id)}
+          initialPage={resumePage(bookmarks, story)}
+          onPageChange={(page, total) => onPageChange(story.id, page, total)}
         />
       );
     } else content = <PrintPage story={story} childName={settings.childName} />;
@@ -326,18 +348,12 @@ export default function App() {
       {gen.status === 'running' && (
         <div className="making" role="dialog" aria-modal="true" aria-labelledby="making-title">
           <div className="making-card">
-            <svg className="making-moon" viewBox="0 0 100 100" aria-hidden="true">
-              <circle cx="50" cy="50" r="30" fill="#f6d36b" />
-              <circle cx="62" cy="40" r="26" fill="var(--making-bg)" />
-              <circle className="mp-twinkle" cx="20" cy="22" r="3" fill="#fff6d6" />
-              <circle className="mp-twinkle" style={{ animationDelay: '1s' }} cx="84" cy="74" r="2.5" fill="#fff6d6" />
-              <circle className="mp-twinkle" style={{ animationDelay: '2s' }} cx="78" cy="18" r="2" fill="#fff6d6" />
-            </svg>
+            <Moon phase={Math.min(0.96, 0.06 + (gen.chars || 0) / (gen.expected || 4000))} size={120} className="making-moon" />
             <h2 id="making-title">Writing your story…</h2>
             <p aria-live="polite">
-              {gen.attempt > 1 ? 'Polishing it to make it just right…' : gen.chars > 0 ? 'The words are arriving…' : 'Asking the story moon…'}
+              {gen.attempt > 1 ? 'Polishing it to make it just right…' : gen.chars > 0 ? 'The words are arriving. Watch the moon grow.' : 'Asking the story moon…'}
             </p>
-            <button type="button" className="btn" onClick={() => genCtrl.current?.abort()} autoFocus>
+            <button type="button" className="btn quiet" onClick={() => genCtrl.current?.abort()} autoFocus>
               <Icon name="stop" /> Stop
             </button>
           </div>

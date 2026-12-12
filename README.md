@@ -16,13 +16,17 @@ Moonpage (repo: `bedtime-story-studio`) is a bedtime story studio for kids and g
 
 ## Features
 
-- **Story builder (mostly taps):** hero (brave bunny, curious robot, little dragon, space explorer, or make your own), setting (forest, ocean, space station, castle, backyard), lesson (sharing, being brave, kindness, trying new things, patience), mood (cozy, funny, adventurous) and length (3, 5 or 8 minutes). A live picture previews the choices.
+- **A picture book at bedtime:** a deep night-blue sky with watercolour washes and a few hand-drawn gold stars (or, by day, warm cream paper under a pale sky), cream story pages with a deckled edge, Young Serif for the story and Quicksand for the interface (both bundled, no font CDN).
+- **Story builder (mostly taps):** hero (brave bunny, curious robot, little dragon, space explorer, or make your own), setting (forest, ocean, space station, castle, backyard), lesson (sharing, being brave, kindness, trying new things, patience), mood (cozy, funny, adventurous) and length (3, 5 or 8 minutes, shown as a crescent, half and full moon). A live picture-book cover with a one-line summary previews the choices, and **Surprise me** picks a hero, place, lesson and mood in one tap. On phones the Make my story button stays at the bottom of the screen.
 - **Age range** (3–5, 6–8, 9–11) in the Grown-ups area adjusts vocabulary, sentence length and word count.
 - **The child's first name** can appear as the hero's friend. It is stored only in this browser and, by default, **never sent**: the request uses the placeholder `[FRIEND]`, and the name is swapped back in on the device (see [Child's name](#childs-name)).
-- **Illustrations without image generation:** a library of original SVG backgrounds (one per setting), heroes, friends and animals, props, time of day (day, sunset, night) and weather (clouds, rain, snow, rainbow, stars, fireflies), composed per page from the story's scene tags. Gentle animations (twinkling stars, swaying trees, drifting clouds) switch off with `prefers-reduced-motion`.
+- **Illustrations without image generation:** a library of original SVG backgrounds (one per setting), heroes, friends and animals, props, time of day (day, sunset, night) and weather (clouds, rain, snow, rainbow, stars, fireflies), composed per page from the story's scene tags, with a soft watercolour finish. Stars and lanterns glow once when a page opens (no twinkling loops); trees sway and clouds drift slowly. All motion switches off with `prefers-reduced-motion`.
+- **The reader opens like a book:** picture on the left page, words on the right (stacked on phones), with a gentle page-turn motion and a moon that waxes from a crescent on page one to full at The End. Four story text sizes.
 - **Read-aloud** with the browser's `speechSynthesis`: voice picker, speed control and word-by-word highlighting. Page turns by swipe, tap (left/right of the picture), buttons or arrow keys.
+- **Pick up where you left off:** the last page read in each story is remembered in this browser; the library offers "Continue reading" and the reader reopens on that page.
 - **Sleepy mode:** dimmer, warmer colours, slower voice and animations, and automatic page turns.
-- **Library:** AI stories are saved in IndexedDB; mark favourites, re-read without using the API again, delete. Four bundled original stories.
+- **Library:** a shelf of picture-book covers. AI stories are saved in IndexedDB; mark favourites, re-read without using the API again, delete. Four bundled original stories.
+- **Writing a new story:** the moon fills up as the words arrive, with a Stop button.
 - **Print-friendly booklet:** cover, one page per sheet with its picture, and The End.
 - **Grown-ups area** behind a parent gate (a maths question by default, or a 4–6 digit PIN stored only as a salted SHA-256 hash): story settings, AI provider and keys, the exact request preview, safety notes, parent lock, backup/import/reset, and links to the Family Arcade and other apps.
 - **Your data:** JSON backup export / import (merge or replace) and "Reset all data" with a typed confirmation.
@@ -136,16 +140,19 @@ src/
                 scenes (tag vocabulary + scene planning), speech (word/sentence offsets, rates),
                 gate + pin (parent lock), library, backup, samples, db (IndexedDB/localStorage),
                 preview (what will be sent), settings, keyStore, csp, providers/ (Anthropic,
-                OpenAI, Gemini, OpenRouter, Ollama), feedback, visits
+                OpenAI, Gemini, OpenRouter, Ollama), feedback, visits, bookmarks (continue
+                reading), moon (progress moon phases)
   components/   React views: BuilderPage, LibraryPage, ReaderPage, PrintPage, ParentPage,
                 ParentGate, ApproveDialog, SendPreview, AiSettings, ModelFields, Header, Footer,
-                FeedbackMenu, VisitCounter, StudioCredit; art/ (Scene, characters, props)
+                FeedbackMenu, VisitCounter, StudioCredit, Moon (progress moon + gold stars);
+                art/ (Scene, characters, props)
+  fonts/        Young Serif and Quicksand (WOFF2, see THIRD-PARTY-NOTICES.md)
   install.js    "Install app" button
   App.jsx       state + hash routing (#/, #/library, #/read/<id>, #/print/<id>, #/parent)
 tests/          Vitest unit tests (story validator, safety filter, trademark substitution,
                 prompt + retry logic, name placeholder, scenes, samples, parent gate + PIN,
                 read-aloud helpers, backups, settings, providers + key isolation, feedback
-                URLs, visit counter)
+                URLs, visit counter, bookmarks, Surprise me, text size, moon phases)
 ```
 
 ## License

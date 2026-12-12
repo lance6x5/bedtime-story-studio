@@ -54,8 +54,8 @@ export default defineConfig({
         name: 'Moonpage - Bedtime Story Studio',
         short_name: 'Moonpage',
         description: 'Gentle, illustrated, read-aloud bedtime stories made together by kids and grown-ups.',
-        theme_color: '#3d2f8f',
-        background_color: '#fbf7ef',
+        theme_color: '#0e1b33',
+        background_color: '#0e1b33',
         display: 'standalone',
         start_url: '/bedtime-story-studio/',
         scope: '/bedtime-story-studio/',
@@ -67,7 +67,7 @@ export default defineConfig({
         ]
       },
       workbox: {
-        globPatterns: ['**/*.{js,css,html,svg,png,webmanifest}'],
+        globPatterns: ['**/*.{js,css,html,svg,png,webmanifest,woff2}'],
         navigateFallback: 'index.html',
         // No runtimeCaching on purpose: the service worker only serves the precached
         // app shell. Cross-origin calls (AI providers, local Ollama, the anonymous visit
